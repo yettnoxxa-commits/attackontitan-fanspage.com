@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0F1115">
+  <title>WALLNEWS — Attack on Titan Community Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0F1115;--card:#181B22;--green:#15803D;--red:#B91C1C;--white:#F3F4F6}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,sans-serif}
+    .display{font-family:Cinzel,serif}
+    .ticker{animation:marquee 28s linear infinite;white-space:nowrap}
+    @keyframes marquee{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+    .panel{background:var(--card);border:1px solid #30343d}
+    .btn{background:var(--green);color:white;padding:11px 17px;border-radius:4px;font-size:12px;font-weight:800;letter-spacing:.5px;transition:.2s}
+    .btn:hover{background:#166534;transform:translateY(-1px)}
+    .outline{border:1px solid #454b56;padding:9px 14px;border-radius:4px;font-size:11px}
+    .outline.active{background:var(--green);border-color:var(--green)}
+    .article-card{transition:.25s;overflow:hidden}
+    .article-card:hover{transform:translateY(-4px);border-color:var(--green)}
+    .art{height:175px;background:#252a32;overflow:hidden}
+    .art svg{width:100%;height:100%}
+    input,textarea{background:#101319;border:1px solid #363b45;color:white;border-radius:4px;padding:12px;width:100%;outline:none;font-size:13px}
+    input:focus,textarea:focus{border-color:var(--green)}
+    .progress{height:8px;background:#30343d;border-radius:10px;overflow:hidden}
+    .progress>div{height:100%;background:var(--green);transition:width .4s}
+    .modal{position:fixed;inset:0;background:#000c;z-index:100;display:none;align-items:center;justify-content:center;padding:16px}
+    .modal.open{display:flex}
+    .modal-box{background:#181B22;border:1px solid #414650;max-width:680px;width:100%;max-height:85vh;overflow-y:auto;border-radius:7px}
+    .gallery-item{overflow:hidden;border-radius:5px;background:#20252d}
+    .gallery-item svg{width:100%;height:190px;display:block}
+    .like-btn{color:#a1a1aa}
+    .like-btn.liked{color:#ef4444}
+    .like-btn.liked svg{fill:#ef4444}
+    @media(max-width:640px){.desktop-nav{display:none}.mobile-menu{display:none}.mobile-menu.show{display:flex}.hero-title{font-size:36px}.art{height:145px}}
+  </style>
+</head>
+<body>
+  <div class="bg-green-700 py-2 overflow-hidden flex items-center gap-3">
+    <span class="bg-black text-white text-[10px] font-extrabold px-3 py-1 shrink-0 tracking-widest">BREAKING NEWS</span>
+    <div class="overflow-hidden flex-1"><div class="ticker text-[11px] font-semibold">⚔️ COMMUNITY UPDATE — Diskusi akhir Attack on Titan masih berlangsung • 🎼 Penggemar menantikan konser orkestra musik Attack on Titan • 🪽 Survey Corps Community Hub telah dibuka • SHINZOU WO SASAGEYO!</div></div>
+  </div>
+
+  <header class="sticky top-0 z-40 bg-[#101319]/95 backdrop-blur-md border-b border-[#30343d]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-7 h-[70px] flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-10 h-10 border border-green-700 rounded flex items-center justify-center text-green-400 text-xl">🪽</div>
+        <div><div class="display text-[15px] font-bold tracking-wider">WALL<span class="text-green-500">NEWS</span></div><div class="text-[8px] tracking-[3px] text-gray-500">ATTACK ON TITAN HUB</div></div>
+      </a>
+      <nav class="desktop-nav flex items-center gap-6">
+        <a class="text-xs text-gray-300 hover:text-green-400" href="#home">BERANDA</a>
+        <a class="text-xs text-gray-300 hover:text-green-400" href="#news">BERITA TERBARU</a>
+        <a class="text-xs text-gray-300 hover:text-green-400" href="#forum">TEORI & DISKUSI</a>
+        <a class="text-xs text-gray-300 hover:text-green-400" href="#gallery">GALERI FANART</a>
+        <a href="#community" class="btn">GABUNG KOMUNITAS ↗️</a>
+      </nav>
+      <button id="menu-toggle" class="sm:hidden outline" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+    </div>
+    <nav id="mobile-nav" class="mobile-menu flex-col gap-4 px-6 py-5 border-t border-gray-800 bg-[#181B22]">
+      <a href="#home">Beranda</a><a href="#news">Berita Terbaru</a><a href="#forum">Teori & Diskusi</a><a href="#gallery">Galeri Fanart</a><a href="#community">Gabung Komunitas</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="max-w-7xl mx-auto px-4 sm:px-7 pt-7">
+      <div class="text-[10px] tracking-widest text-gray-500 mb-5"><span class="text-green-500">●</span> COMMUNITY EDITION / NOVEMBER 2026 / VOL. 01</div>
+      <div class="relative rounded-lg overflow-hidden border border-[#353b45] min-h-[440px] sm:min-h-[490px] flex items-end" style="background:linear-gradient(90deg,#0b0d11 0%,#0b0d11e8 42%,#0b0d1150 100%),radial-gradient(ellipse at 75% 40%,#53604c,#222b2a 45%,#151820 80%)">
+        <svg class="absolute right-0 top-0 h-full w-[65%] opacity-70" viewBox="0 0 700 480" preserveAspectRatio="xMidYMid slice">
+          <path d="M0 330 L100 200 160 250 250 80 340 240 420 100 530 230 700 130 V480 H0Z" fill="#64745e" opacity=".45"/>
+          <g fill="#12191b"><path d="M0 390 L100 275 180 370 270 245 360 380 470 240 580 365 700 265 V480 H0Z"/><path d="M210 480 L220 210 Q260 140 300 210 L310 480Z" fill="#c3b6a1" opacity=".3"/><path d="M440 480 L450 170 Q490 100 530 170 L540 480Z" fill="#c3b6a1" opacity=".2"/></g>
+          <g fill="#111820"><circle cx="460" cy="115" r="55"/><path d="M415 150 L405 245 450 285 500 235 510 150Z"/><path d="M440 230 L410 400 440 400 470 260 490 410 520 410 485 230Z"/><path d="M420 155 L360 265 385 275 455 190Z"/><path d="M490 150 L560 255 580 245 515 130Z"/></g>
+        </svg>
+        <div class="relative z-10 p-6 sm:p-12 max-w-[650px]">
+          <div class="flex gap-2 mb-5"><span class="bg-red-800 px-3 py-1 text-[9px] tracking-widest font-bold">FEATURED STORY</span><span class="border border-gray-500/50 px-3 py-1 text-[9px] tracking-widest">ANALYSIS</span></div>
+          <h1 class="display hero-title text-5xl sm:text-6xl font-bold leading-tight mb-5">THE FINAL<br><span class="text-green-500">LEGACY</span></h1>
+          <p class="text-sm text-gray-300 leading-relaxed max-w-lg mb-6">Mengulas warisan akhir Attack on Titan: pilihan Eren Yeager, kebebasan, pengorbanan, dan pertanyaan yang terus menghantui para penggemar setelah cerita berakhir.</p>
+          <div class="flex flex-wrap gap-4 mb-7 text-[10px] text-gray-400"><span>✦ EDITORIAL TEAM</span><span>26 NOVEMBER 2026</span><span>8 MIN READ</span></div>
+          <button class="btn" data-article="0">BACA SELENGKAPNYA ↗️</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="max-w-7xl mx-auto px-4 sm:px-7 py-16">
+      <div class="mb-7"><div class="text-green-500 text-[10px] tracking-[3px] mb-2">LATEST TRANSMISSION</div><h2 class="display text-2xl sm:text-3xl font-bold">BERITA & <span class="text-green-500">ULASAN</span></h2><p class="text-gray-400 text-xs mt-2">Informasi, analisis, dan cerita dari dunia Attack on Titan.</p></div>
+      <div id="filters" class="flex flex-wrap gap-2 mb-7">
+        <button class="outline active" data-filter="Semua">SEMUA</button><button class="outline" data-filter="Berita Resmi">BERITA RESMI</button><button class="outline" data-filter="Ulasan Episode">ULASAN EPISODE</button><button class="outline" data-filter="Teori Penggemar">TEORI PENGGEMAR</button>
+      </div>
+      <div id="article-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <section id="forum" class="bg-[#15191f] border-y border-[#30343d] py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-7">
+        <div class="mb-9"><div class="text-green-500 text-[10px] tracking-[3px] mb-2">INSIDE THE WALLS</div><h2 class="display text-2xl sm:text-3xl font-bold">TEORI & <span class="text-green-500">DISKUSI</span></h2><p class="text-gray-400 text-xs mt-2">Suara komunitas menentukan arah diskusi.</p></div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="panel rounded-lg p-5 sm:p-7">
+            <div class="flex justify-between mb-5"><span class="text-green-400 text-[10px] font-bold tracking-widest">◉ COMMUNITY LIVE POLL</span><span class="text-[9px] bg-green-900/50 text-green-300 px-2 py-1">INTERACTIVE</span></div>
+            <h3 class="display text-lg font-bold mb-2">Menurutmu, apakah keputusan Eren adalah satu-satunya jalan?</h3><p class="text-gray-400 text-xs mb-6">Pilih pendapatmu dan lihat hasil voting komunitas.</p>
+            <div id="poll-options" class="space-y-3">
+              <button data-vote="0" class="w-full text-left border border-gray-700 rounded p-4 hover:border-green-600 text-sm">A. Ya, tidak ada jalan lain.</button>
+              <button data-vote="1" class="w-full text-left border border-gray-700 rounded p-4 hover:border-green-600 text-sm">B. Tidak, masih ada pilihan lain.</button>
+              <button data-vote="2" class="w-full text-left border border-gray-700 rounded p-4 hover:border-green-600 text-sm">C. Sulit ditentukan secara moral.</button>
+            </div>
+            <div id="poll-results" class="hidden mt-6"><div class="flex justify-between mb-3"><span class="text-xs font-bold">HASIL VOTING</span><span class="text-xs text-green-400" id="total-votes"></span></div><div id="poll-bars" class="space-y-4"></div><button id="reset-poll" class="text-[10px] text-gray-400 underline mt-5">Reset simulasi voting</button></div>
+            <p class="text-[10px] text-gray-600 mt-5">*Voting simulasi di browser ini, tidak dikirim ke server.</p>
+          </div>
+          <div class="panel rounded-lg p-5 sm:p-7">
+            <div class="text-green-400 text-[10px] tracking-widest font-bold mb-4">✎ OPEN DISCUSSION</div><h3 class="display text-lg font-bold mb-2">Suara dari Dalam Tembok</h3><p class="text-gray-400 text-xs mb-5">Bagikan teori dan pendapatmu bersama penggemar lainnya.</p>
+            <form id="comment-form" class="space-y-3"><input id="comment-name" maxlength="35" placeholder="Nama / Username" required><textarea id="comment-text" maxlength="400" rows="3" placeholder="Tulis pendapat atau teorimu..." required></textarea><button class="btn w-full" type="submit">KIRIM KOMENTAR ↗️</button></form>
+            <div class="border-t border-gray-700 mt-6 pt-5"><div class="flex justify-between mb-4"><span class="text-xs font-bold">COMMUNITY VOICES</span><span class="text-[10px] text-gray-500" id="comment-count">2 komentar</span></div>
+              <div id="comments" class="space-y-4">
+                <div class="flex gap-3"><div class="w-9 h-9 rounded bg-green-900 flex items-center justify-center">🪽</div><div><b class="text-xs">Scout_01</b><p class="text-xs text-gray-400 mt-1">Menurutku inti ceritanya adalah bagaimana kebebasan bisa menjadi berbahaya ketika tidak dibatasi moral.</p></div></div>
+                <div class="flex gap-3"><div class="w-9 h-9 rounded bg-red-900 flex items-center justify-center">⚔️</div><div><b class="text-xs">TitanTheory</b><p class="text-xs text-gray-400 mt-1">Ending-nya memang tragis, tetapi justru membuat ceritanya terasa realistis.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="max-w-7xl mx-auto px-4 sm:px-7 py-16">
+      <div class="mb-8"><div class="text-green-500 text-[10px] tracking-[3px] mb-2">CREATIVE DIVISION</div><h2 class="display text-2xl sm:text-3xl font-bold">FANART <span class="text-green-500">& COSPLAY</span></h2><p class="text-gray-400 text-xs mt-2">Karya visual vektor terinspirasi dari dunia Attack on Titan.</p></div>
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="gallery-item md:col-span-2"><svg viewBox="0 0 500 250"><rect width="500" height="250" fill="#253b30"/><path d="M0 190L100 80 170 170 270 50 370 175 500 75V250H0" fill="#10191b"/><path d="M240 100L155 55 185 110 100 95 180 145 240 125ZM260 100L345 55 315 110 400 95 320 145 260 125Z" fill="#cbd5d0"/><path d="M230 90L250 55 270 90 260 170 240 170Z" fill="#d1d5db"/><text x="250" y="220" fill="#d1fae5" text-anchor="middle" font-family="Cinzel" font-size="15" letter-spacing="4">WINGS OF FREEDOM</text></svg><div class="p-3 flex justify-between"><div><b class="text-xs">Wings of Freedom</b><p class="text-[10px] text-gray-500">VECTOR ART / SCOUT CORPS</p></div><button class="like-btn flex gap-1 text-xs" data-like="0"><i data-lucide="heart" class="w-4 h-4"></i><span>128</span></button></div></div>
+        <div class="gallery-item"><svg viewBox="0 0 300 250"><rect width="300" height="250" fill="#30231f"/><circle cx="150" cy="90" r="60" fill="#8e5144"/><path d="M85 80Q100 5 160 30Q210 15 220 85L195 65 180 110 160 75 130 110 110 65Z" fill="#1c1719"/><path d="M95 150Q150 120 205 150L240 250H60Z" fill="#263d33"/></svg><div class="p-3 flex justify-between"><b class="text-xs">Titan Study</b><button class="like-btn flex gap-1 text-xs" data-like="1"><i data-lucide="heart" class="w-4 h-4"></i><span>95</span></button></div></div>
+        <div class="gallery-item"><svg viewBox="0 0 300 250"><rect width="300" height="250" fill="#292c36"/><path d="M40 190L150 35 260 190 240 210 150 80 60 210Z" fill="#c4c9ca"/><path d="M150 35L145 190 155 190Z" fill="#f1f5f9"/><path d="M105 175H195L210 190H90Z" fill="#15803d"/><text x="150" y="238" text-anchor="middle" fill="#ddd" font-size="12">ODM GEAR</text></svg><div class="p-3 flex justify-between"><b class="text-xs">Steel & Blades</b><button class="like-btn flex gap-1 text-xs" data-like="2"><i data-lucide="heart" class="w-4 h-4"></i><span>76</span></button></div></div>
+        <div class="gallery-item md:col-span-2"><svg viewBox="0 0 500 250"><rect width="500" height="250" fill="#64312b"/><circle cx="250" cy="110" r="67" fill="#b15e48"/><path d="M165 105Q160 10 245 25Q320 10 340 100L305 80 280 125 250 80 220 125 190 75Z" fill="#1d1717"/><path d="M165 180Q250 120 335 180L390 250H110Z" fill="#283d35"/><text x="250" y="225" fill="white" font-size="17" font-family="Cinzel" text-anchor="middle" letter-spacing="4">FREEDOM</text></svg><div class="p-3 flex justify-between"><div><b class="text-xs">The Final Freedom</b><p class="text-[10px] text-gray-500">DIGITAL CONCEPT ART</p></div><button class="like-btn flex gap-1 text-xs" data-like="3"><i data-lucide="heart" class="w-4 h-4"></i><span>213</span></button></div></div>
+        <div class="gallery-item"><svg viewBox="0 0 300 250"><rect width="300" height="250" fill="#25332d"/><path d="M0 180L80 70 130 140 220 40 300 180V250H0" fill="#18251e"/><path d="M145 80L150 30 160 80 180 110 120 110Z" fill="#d6ded6"/><path d="M125 110H175L190 200H110Z" fill="#8c9e8e"/><text x="150" y="232" fill="white" text-anchor="middle" font-size="12">SCOUT CORPS</text></svg><div class="p-3 flex justify-between"><b class="text-xs">Scout Silhouette</b><button class="like-btn flex gap-1 text-xs" data-like="4"><i data-lucide="heart" class="w-4 h-4"></i><span>64</span></button></div></div>
+        <div class="gallery-item"><svg viewBox="0 0 300 250"><rect width="300" height="250" fill="#29242a"/><circle cx="150" cy="110" r="80" fill="none" stroke="#a6a6a6" stroke-width="3"/><path d="M150 30L175 90 150 110 125 90ZM150 190L125 130 150 110 175 130Z" fill="#e1e3e1"/><path d="M70 110L130 90 150 110 130 130ZM230 110L170 130 150 110 170 90Z" fill="#aeb7b3"/><text x="150" y="225" text-anchor="middle" fill="white" font-size="12">LEGACY</text></svg><div class="p-3 flex justify-between"><b class="text-xs">Freedom Emblem</b><button class="like-btn flex gap-1 text-xs" data-like="5"><i data-lucide="heart" class="w-4 h-4"></i><span>101</span></button></div></div>
+      </div>
+      <p class="text-center text-[10px] text-gray-600 mt-5">Ilustrasi vektor orisinal untuk demo fanpage komunitas.</p>
+    </section>
+
+    <section id="community" class="border-y border-gray-800 bg-[#171c20] py-14">
+      <div class="max-w-4xl mx-auto px-4 text-center"><div class="text-green-500 text-[10px] tracking-[4px] mb-4">JOIN THE SURVEY CORPS</div><h2 class="display text-2xl sm:text-4xl font-bold mb-4">YOUR VOICE <span class="text-green-500">MATTERS.</span></h2><p class="text-xs sm:text-sm text-gray-400 mb-7">Dapatkan informasi terbaru, artikel, teori, dan aktivitas komunitas Attack on Titan.</p>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto"><input type="email" id="newsletter-email" placeholder="Masukkan alamat email kamu..." required><button class="btn shrink-0" type="submit">BERGABUNG ↗️</button></form>
+        <p id="newsletter-message" class="text-xs text-green-400 mt-4 min-h-5"></p><p class="text-[10px] text-gray-600 mt-2">Demo newsletter: belum mengirim atau menyimpan email ke server.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0b0d11] pt-12 pb-7"><div class="max-w-7xl mx-auto px-4 sm:px-7">
+    <div class="grid sm:grid-cols-3 gap-9 pb-9 border-b border-gray-800">
+      <div><div class="display text-lg font-bold">WALL<span class="text-green-500">NEWS</span></div><p class="text-xs text-gray-500 mt-3 leading-relaxed">An independent community hub for Attack on Titan fans. Berita, teori, dan kreativitas dalam satu tempat.</p></div>
+      <div><div class="text-xs font-bold tracking-widest mb-4">EXPLORE</div><div class="grid grid-cols-2 gap-3 text-xs text-gray-500"><a href="#home">Beranda</a><a href="#news">Berita</a><a href="#forum">Diskusi</a><a href="#gallery">Fanart</a></div></div>
+      <div><div class="text-xs font-bold tracking-widest mb-4">COMMUNITY</div><div class="flex gap-3 text-xs text-gray-400"><a href="#community" class="outline">Instagram ↗️</a><a href="#community" class="outline">Discord ↗️</a></div></div>
+    </div>
+    <div class="text-center py-8"><p class="display italic text-sm text-gray-300">"SHINZOU WO SASAGEYO."</p><p class="text-[9px] tracking-[3px] text-gray-600 mt-2">DEDICATE YOUR HEART.</p></div>
+    <div class="flex flex-col sm:flex-row justify-between gap-2 text-[9px] text-gray-600"><span>© 2026 WALLNEWS COMMUNITY HUB</span><span>UNOFFICIAL FAN PROJECT · NOT AFFILIATED WITH COPYRIGHT HOLDERS</span></div>
+  </div></footer>
+
+  <div id="article-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="sticky top-0 flex justify-between items-center bg-[#181B22] border-b border-gray-700 px-5 py-4 z-10"><span class="text-green-400 text-[10px] tracking-widest font-bold">WALLNEWS / ARTICLE</span><button id="modal-close" aria-label="Tutup"><i data-lucide="x"></i></button></div>
+      <div class="p-6 sm:p-9"><div id="modal-category" class="text-green-400 text-[10px] tracking-widest mb-3"></div><h2 id="modal-title" class="display text-2xl sm:text-3xl font-bold leading-tight mb-4"></h2><div id="modal-meta" class="text-[10px] text-gray-500 mb-6"></div><div id="modal-body" class="text-sm text-gray-300 leading-8 space-y-4"></div><div class="mt-8 pt-5 border-t border-gray-700"><button id="modal-done" class="btn">KEMBALI KE BERANDA</button></div></div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[120] bg-green-800 text-white px-5 py-3 rounded shadow-lg text-xs font-semibold hidden"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const articles=[
+ {category:'Analisis',title:'The Final Legacy: Warisan Akhir Attack on Titan',date:'26 November 2026',time:'8 menit',art:0,summary:'Membahas makna akhir perjalanan Eren dan warisan cerita yang terus diperdebatkan.',body:['Attack on Titan bukan hanya cerita tentang manusia yang berjuang melawan Titan. Di balik konflik besar, terdapat pertanyaan mengenai kebebasan, dendam, siklus kekerasan, dan harga dari sebuah keputusan.','Akhir perjalanan Eren Yeager menjadi salah satu bagian paling kontroversial dalam sejarah anime modern. Keputusan yang ia ambil mengubah dunia dan hubungan dengan orang-orang terdekatnya.','Namun, warisan terbesar cerita ini mungkin bukan jawabannya. Melainkan pertanyaan yang ditinggalkan: apakah manusia benar-benar mampu menghentikan siklus kebencian?','Pada akhirnya, Attack on Titan mengingatkan bahwa kebebasan tidak pernah terpisah dari tanggung jawab dan konsekuensi.']},
+ {category:'Berita Resmi',title:'Warisan Musik Attack on Titan dan Daya Tariknya',date:'25 November 2026',time:'4 menit',art:1,summary:'Musik ikonik Sawano dan Yamamoto menjadi bagian penting identitas emosional serial ini.',body:['Musik merupakan salah satu elemen yang membangun identitas Attack on Titan. Komposisi dramatis memperkuat ketegangan dan emosi dalam banyak adegan.','Soundtrack seperti Vogel im Käfig dan berbagai tema pertarungan tetap menjadi favorit penggemar. Ini adalah ulasan komunitas, bukan pengumuman jadwal konser resmi.']},
+ {category:'Ulasan Episode',title:'Rumbling: Ketika Kebebasan Menjadi Bencana',date:'23 November 2026',time:'6 menit',art:2,summary:'Mengulas salah satu momen paling besar dan mengerikan dalam sejarah anime.',body:['Rumbling adalah titik perubahan besar dalam cerita. Ancaman yang sebelumnya terasa jauh berubah menjadi kenyataan yang menghancurkan.','Adegan ini mempertanyakan apakah tujuan yang dianggap benar dapat membenarkan tindakan yang menghancurkan kehidupan banyak orang.']},
+ {category:'Teori Penggemar',title:'Paths: Misteri Dimensi di Dunia Titan',date:'21 November 2026',time:'5 menit',art:3,summary:'Mengenal hubungan Paths, Founding Titan, dan memori para pewaris kekuatan.',body:['Paths merupakan salah satu konsep paling kompleks dalam semesta Attack on Titan. Ia menghubungkan Subjek Ymir melalui jaringan yang melampaui waktu dan ruang.','Banyak penggemar mendiskusikan bagaimana konsep ini memengaruhi memori, identitas, dan keputusan para karakter.']},
+ {category:'Berita Resmi',title:'Survey Corps: Simbol yang Tidak Pernah Dilupakan',date:'19 November 2026',time:'3 menit',art:4,summary:'Mengapa lambang Wings of Freedom menjadi simbol perjuangan yang kuat?',body:['Lambang Wings of Freedom menjadi identitas visual Survey Corps. Simbol ini mewakili harapan untuk melihat dunia yang lebih luas.','Bagi para karakter, bergabung dengan Survey Corps berarti menerima risiko besar demi masa depan yang lebih baik.']},
+ {category:'Teori Penggemar',title:'Mikasa dan Arti Sebuah Perpisahan',date:'17 November 2026',time:'7 menit',art:5,summary:'Menganalisis perjalanan emosional Mikasa dari awal hingga akhir cerita.',body:['Mikasa memiliki perjalanan karakter yang berpusat pada cinta, kesetiaan, dan pilihan yang sulit.','Keputusannya pada akhir cerita memperlihatkan bahwa mencintai seseorang tidak selalu berarti mengikuti semua keinginannya.']},
+ {category:'Ulasan Episode',title:'Return to Shiganshina: Pertarungan dan Pengorbanan',date:'15 November 2026',time:'6 menit',art:2,summary:'Salah satu arc paling menentukan dalam perjalanan Survey Corps.',body:['Return to Shiganshina menghadirkan konflik strategis dan emosional yang menentukan arah cerita.','Pengorbanan para prajurit menjadi pengingat bahwa kemenangan sering datang dengan harga yang sangat besar.']}
+];
+const artSVG=[
+ '<rect width="400" height="190" fill="#253b30"/><path d="M0 145L100 35 180 145 270 30 400 150V190H0" fill="#101820"/><circle cx="280" cy="75" r="36" fill="#101820"/><path d="M230 130L280 80 330 130" stroke="#a6b8a5" stroke-width="8" fill="none"/>',
+ '<rect width="400" height="190" fill="#272d36"/><circle cx="210" cy="65" r="48" fill="#9b6555"/><path d="M150 65Q155 5 220 20Q270 35 265 70L225 50 205 85 180 55Z" fill="#17191d"/><path d="M150 120Q210 90 270 120L300 190H120Z" fill="#324b3b"/>',
+ '<rect width="400" height="190" fill="#3d2925"/><path d="M0 140L100 55 170 140 260 35 400 140V190H0" fill="#191a20"/><circle cx="220" cy="75" r="40" fill="#a95640"/>',
+ '<rect width="400" height="190" fill="#202b39"/><circle cx="200" cy="85" r="63" fill="none" stroke="#8b9e9b" stroke-width="2"/><path d="M200 20L215 85 200 110 185 85ZM200 150L185 90 200 110 215 90Z" fill="#d1ded8"/>',
+ '<rect width="400" height="190" fill="#263a30"/><path d="M40 170L170 30 225 120 310 50 380 170Z" fill="#121a19"/><path d="M200 50L130 25 165 80 110 100 185 115ZM205 50L275 25 240 80 295 100 220 115Z" fill="#d2dcd6"/>',
+ '<rect width="400" height="190" fill="#342b30"/><circle cx="200" cy="75" r="46" fill="#b46c59"/><path d="M150 75Q140 10 205 22Q260 18 250 78L220 52 200 80 180 50Z" fill="#171719"/><path d="M130 145Q200 100 270 145L300 190H100Z" fill="#343e50"/>'
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.add('hidden'),2500)}
+function openArticle(i){const a=articles[i];$('#modal-category').textContent=a.category;$('#modal-title').textContent=a.title;$('#modal-meta').textContent=a.date+' • '+a.time.toUpperCase()+' READ';$('#modal-body').innerHTML=a.body.map(p=>'<p>'+esc(p)+'</p>').join('');$('#article-modal').classList.add('open');document.body.style.overflow='hidden';lucide.createIcons()}
+function closeArticle(){$('#article-modal').classList.remove('open');document.body.style.overflow=''}
+function renderArticles(filter='Semua'){
+ const chosen=articles.map((a,i)=>({...a,index:i})).filter(a=>filter==='Semua'||a.category===filter);
+ $('#article-grid').innerHTML=chosen.map(a=><article class="article-card panel rounded-md"><div class="art"><svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice">${artSVG[a.art]}</svg><span class="relative -mt-8 ml-3 inline-block bg-black/70 text-green-300 text-[9px] px-2 py-1">${esc(a.category.toUpperCase())}</span></div><div class="p-5"><div class="text-[9px] text-gray-500 mb-3">${esc(a.date)} · ${esc(a.time.toUpperCase())} READ</div><h3 class="display text-base font-bold leading-snug mb-3">${esc(a.title)}</h3><p class="text-xs text-gray-400 leading-relaxed min-h-[45px]">${esc(a.summary)}</p><button data-article="${a.index}" class="mt-5 text-[10px] text-green-400 font-bold tracking-widest">BACA SELENGKAPNYA →</button></div></article>).join('');
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderArticles(b.dataset.filter)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-article]');if(b)openArticle(Number(b.dataset.article))});
+$('#modal-close').onclick=closeArticle;$('#modal-done').onclick=closeArticle;
+$('#article-modal').addEventListener('click',e=>{if(e.target===$('#article-modal'))closeArticle()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeArticle()});
+$('#menu-toggle').onclick=()=>$('#mobile-nav').classList.toggle('show');
+$('#mobile-nav').addEventListener('click',e=>{if(e.target.closest('a'))$('#mobile-nav').classList.remove('show')});
+
+let votes=[12,17,9],voted=false;const pollLabels=['Ya, tidak ada jalan lain.','Tidak, masih ada pilihan lain.','Sulit ditentukan secara moral.'];
+function renderPoll(){const total=votes.reduce((a,b)=>a+b,0);$('#total-votes').textContent=total+' suara';$('#poll-bars').innerHTML=votes.map((v,i)=><div><div class="flex justify-between text-xs mb-2"><span>${pollLabels[i]}</span><b class="text-green-400">${Math.round(v/total*100)}%</b></div><div class="progress"><div style="width:${v/total*100}%"></div></div></div>).join('')}
+$('#poll-options').addEventListener('click',e=>{const b=e.target.closest('[data-vote]');if(!b)return;if(voted){toast('Kamu sudah memilih.');return}votes[Number(b.dataset.vote)]++;voted=true;$('#poll-options').classList.add('hidden');$('#poll-results').classList.remove('hidden');renderPoll();toast('Voting berhasil!')});
+$('#reset-poll').onclick=()=>{votes=[12,17,9];voted=false;$('#poll-options').classList.remove('hidden');$('#poll-results').classList.add('hidden')};
+
+$('#comment-form').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('#comment-name').value.trim(),msg=$('#comment-text').value.trim();if(!name||!msg)return;
+ const item=document.createElement('div');item.className='flex gap-3';
+ const avatar=document.createElement('div');avatar.className='w-9 h-9 rounded bg-green-900 flex items-center justify-center shrink-0';avatar.textContent='⚔️';
+ const content=document.createElement('div'),username=document.createElement('b');username.className='text-xs';username.textContent=name;
+ const paragraph=document.createElement('p');paragraph.className='text-xs text-gray-400 mt-1';paragraph.textContent=msg;
+ content.append(username,paragraph);item.append(avatar,content);$('#comments').prepend(item);
+ $('#comment-count').textContent=$('#comments').children.length+' komentar';$('#comment-form').reset();toast('Komentar berhasil ditambahkan!');
+});
+$('#gallery-grid').addEventListener('click',e=>{const b=e.target.closest('[data-like]');if(!b)return;const liked=b.classList.toggle('liked'),count=b.querySelector('span');count.textContent=Number(count.textContent)+(liked?1:-1);});
+$('#newsletter-form').addEventListener('submit',e=>{e.preventDefault();const email=$('#newsletter-email').value.trim();if(!email)return;$('#newsletter-message').textContent='✓ Terima kasih! '+email+' berhasil masuk ke daftar demo newsletter.';$('#newsletter-form').reset();toast('Pendaftaran demo berhasil!')});
+renderArticles();lucide.createIcons();
+</script>
+</body>
+</html>
